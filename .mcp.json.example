@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "aaos-adb": {
+      "command": "python",
+      "args": ["-m", "aaos_adb_mcp"]
+    }
+  }
+}
