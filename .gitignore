@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# aaos-adb-mcp: local client config (copy from .mcp.json.example)
+.mcp.json
+# never commit captured logs; synthetic fixtures live in tests/fixtures
+*.logcat
+captures/

@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aaos-adb-mcp"
+version = "0.1.0"
+description = "Read-only MCP server for inspecting Android Automotive (AAOS) devices and emulators over adb, with redacted, size-limited output."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+classifiers = [
+    "Private :: Do Not Upload",
+    "Programming Language :: Python :: 3",
+    "Operating System :: POSIX :: Linux",
+]
+# mcp 2.x: FastMCP was renamed to MCPServer (mcp.server.mcpserver). Verified on 2.3.0.
+dependencies = ["mcp>=2.3,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+aaos-adb-mcp = "aaos_adb_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aaos_adb_mcp"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# T20 bans print(): stdout belongs to the MCP protocol.
+# S is flake8-bandit (shell=True, subprocess use, ...).
+select = ["E", "W", "F", "I", "B", "UP", "S", "T20", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S603", "S607"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "emulator: needs a real AAOS emulator or device; skipped unless --emulator is given",
+]

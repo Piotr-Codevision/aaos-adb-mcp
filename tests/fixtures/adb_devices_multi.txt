@@ -1,0 +1,5 @@
+List of devices attached
+emulator-5554          device product:synthetic_car_x86_64 model:Synthetic_Car device:synthetic_car64 transport_id:1
+emulator-5556          device product:synthetic_car_x86_64 model:Synthetic_Car device:synthetic_car64 transport_id:2
+192.0.2.10:5555        device product:synthetic_car_arm64 model:Synthetic_Car_2 device:synthetic_car_arm transport_id:3
+
